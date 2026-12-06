@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}体检时间登记系统{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('public.index') }}">体检时间登记系统</a>
+      <nav aria-label="主导航">
+        <a href="{{ url_for('public.index') }}">登记</a>
+        <a href="{{ url_for('public.search') }}">查询</a>
+        {% if session.get('admin_id') %}
+          <a href="{{ url_for('admin.calendar') }}">管理首页</a>
+          <a href="{{ url_for('admin.bookings') }}">登记管理</a>
+          <a href="{{ url_for('admin.templates') }}">时间段模板</a>
+          <a href="{{ url_for('admin.logs') }}">操作日志</a>
+          <form class="inline-form" method="post" action="{{ url_for('admin.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="link-button" type="submit">退出</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('admin.login') }}">管理员登录</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div aria-live="polite">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="container site-footer">内部局域网系统 · 请勿在公共计算机保存敏感信息</footer>
+  <script src="{{ url_for('static', filename='js/forms.js') }}"></script>
+</body>
+</html>
+

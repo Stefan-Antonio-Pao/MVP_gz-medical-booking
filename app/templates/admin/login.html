@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}管理员登录{% endblock %}
+{% block content %}
+<section class="panel narrow-panel">
+  <h1>管理员登录</h1>
+  {% if expired %}<div class="alert alert-warning">登录已超时，请重新登录。</div>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ next_url }}">
+    <div class="form-row"><label for="username">用户名</label><input id="username" name="username" maxlength="50" autocomplete="username" required></div>
+    <div class="form-row"><label for="password">密码</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="button" type="submit">登录</button>
+  </form>
+</section>
+{% endblock %}
+

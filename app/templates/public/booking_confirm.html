@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}确认登记信息{% endblock %}
+{% block content %}
+<section class="panel narrow-panel">
+  <h1>确认登记信息</h1>
+  <p class="selection"><strong>体检日期：</strong>{{ slot['date'] }}　<strong>时间：</strong>{{ slot['start_time'] }}–{{ slot['end_time'] }}</p>
+  <p class="warning"><strong>提交前请仔细核对：</strong>确认后不能修改、撤销或更换日期和时间段。</p>
+  <form method="post" action="{{ url_for('public.booking_submit') }}" data-disable-on-submit="true">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="request_token" value="{{ request_token }}">
+    <input type="hidden" name="slot_id" value="{{ slot['id'] }}">
+    <div class="form-row"><label for="patient_name">姓名 <span aria-hidden="true">*</span></label><input id="patient_name" name="patient_name" maxlength="50" required></div>
+    <div class="form-row"><label for="patient_identifier">人员编号 <span aria-hidden="true">*</span></label><input id="patient_identifier" name="patient_identifier" maxlength="50" required></div>
+    <div class="form-row"><label for="department">部门</label><input id="department" name="department" maxlength="100"></div>
+    <div class="form-row"><label for="phone">联系电话</label><input id="phone" name="phone" maxlength="30"></div>
+    <div class="form-row"><label for="remarks">备注</label><textarea id="remarks" name="remarks" maxlength="500" rows="4"></textarea></div>
+    <div class="form-actions"><button class="button danger" type="submit">确认并提交登记</button> <a class="button secondary" href="{{ url_for('public.day_detail', date_text=slot['date']) }}">返回重新选择</a></div>
+  </form>
+</section>
+{% endblock %}
+

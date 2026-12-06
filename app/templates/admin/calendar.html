@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}管理首页{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="title-actions"><h1>日期管理</h1><a class="button" href="{{ url_for('admin.day_create') }}">创建体检日期</a></div>
+  <form method="get" class="filter-form"><label for="month">月份</label> <input id="month" name="month" placeholder="YYYY-MM" value="{{ month }}"> <button class="button small" type="submit">筛选</button></form>
+  <div class="table-wrap"><table><thead><tr><th>日期</th><th>状态</th><th>容量</th><th>有效时间段</th><th>已登记</th><th>剩余</th><th>操作</th></tr></thead><tbody>
+  {% for day in days %}<tr><td>{{ day['date'] }}</td><td>{{ day['status'] }}</td><td>{{ day['capacity'] }}</td><td>{{ day['active_count'] or 0 }}</td><td>{{ day['booked_count'] or 0 }}</td><td>{{ day['remaining'] or 0 }}</td><td><a href="{{ url_for('admin.day_manage', date_text=day['date']) }}">设置</a> · <a href="{{ url_for('admin.slots', date=day['date']) }}">时间段</a></td></tr>
+  {% else %}<tr><td colspan="7">尚未创建体检日期。</td></tr>{% endfor %}</tbody></table></div>
+  <div class="admin-actions">
+    <a class="button secondary" href="{{ url_for('admin.export') }}">导出 Excel</a>
+    <a class="button secondary" href="{{ url_for('admin.account_password') }}">修改密码</a>
+    <form class="inline-form confirm-form" method="post" action="{{ url_for('admin.backup') }}" data-confirm="确定立即创建数据库备份吗？"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label><input type="checkbox" name="confirm" value="yes" required> 确认立即备份</label> <button class="button secondary" type="submit">立即备份</button></form>
+  </div>
+</section>
+{% endblock %}

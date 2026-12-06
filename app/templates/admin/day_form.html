@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ '创建日期' if not day else day['date'] ~ ' 设置' }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>{{ '创建体检日期' if not day else day['date'] ~ ' 日期设置' }}</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if not day %}<div class="form-row"><label for="date">日期</label><input id="date" name="date" placeholder="YYYY-MM-DD" required></div>{% endif %}
+    <div class="form-row"><label for="capacity">每日容量</label><input id="capacity" name="capacity" value="{{ day['capacity'] if day else 8 }}" required></div>
+    <div class="form-row"><label for="registration_open_at">登记开放时间</label><input id="registration_open_at" name="registration_open_at" placeholder="YYYY-MM-DD HH:MM:SS（可空）" value="{{ day['registration_open_at'] or '' if day else '' }}"></div>
+    <div class="form-row"><label for="registration_close_at">登记关闭时间</label><input id="registration_close_at" name="registration_close_at" placeholder="YYYY-MM-DD HH:MM:SS（可空）" value="{{ day['registration_close_at'] or '' if day else '' }}"></div>
+    <div class="form-row"><label for="notice">日期公告</label><textarea id="notice" name="notice" rows="4" maxlength="1000">{{ day['notice'] if day else '' }}</textarea></div>
+    <button class="button" type="submit">{{ '创建日期' if not day else '保存设置' }}</button>
+  </form>
+</section>
+{% if day %}
+<section class="panel">
+  <h2>状态管理</h2><p>当前状态：<strong>{{ day['status'] }}</strong></p>
+  <form method="post" action="{{ url_for('admin.day_status', date_text=day['date']) }}" class="confirm-form" data-confirm="状态变更会立即影响普通用户，确定继续吗？">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-row"><label for="status">新状态</label><select id="status" name="status"><option value="OPEN">OPEN（开放）</option><option value="CLOSED">CLOSED（关闭）</option><option value="FINISHED">FINISHED（完成）</option><option value="CANCELLED">CANCELLED（取消）</option></select></div>
+    <div class="form-row"><label for="reason">原因（取消时必填）</label><input id="reason" name="reason" maxlength="500"></div>
+    <div class="form-row"><label><input type="checkbox" name="confirm" value="yes" required> 我确认状态变更会立即影响登记</label></div>
+    <button class="button danger" type="submit">变更状态</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>时间段</h2>
+  <p><a class="button" href="{{ url_for('admin.slots', date=day['date']) }}">管理 {{ day['date'] }} 的时间段</a></p>
+  <div class="table-wrap"><table><thead><tr><th>排序</th><th>开始</th><th>结束</th><th>状态</th><th>备注</th></tr></thead><tbody>
+  {% for slot in slots %}<tr><td>{{ slot['sequence'] }}</td><td>{{ slot['start_time'] }}</td><td>{{ slot['end_time'] }}</td><td>{{ slot['status'] }}</td><td>{{ slot['note'] }}</td></tr>{% else %}<tr><td colspan="5">暂无时间段。</td></tr>{% endfor %}</tbody></table></div>
+</section>
+<section class="panel">
+  <h2>复制其他日期的时间段</h2>
+  <form method="post" action="{{ url_for('admin.day_copy_slots', date_text=day['date']) }}" class="confirm-form" data-confirm="确定复制时间段吗？发生任何冲突时将全部回滚。">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-row"><label for="source_date">来源日期</label><input id="source_date" name="source_date" placeholder="YYYY-MM-DD" required></div>
+    <div class="form-row"><label for="copy_mode">模式</label><select id="copy_mode" name="mode"><option value="append">append（追加）</option><option value="replace">replace（替换无历史日期）</option></select></div>
+    <div class="form-row"><label><input type="checkbox" name="confirm" value="yes" required> 我确认执行复制/替换，失败时全部回滚</label></div>
+    <button class="button" type="submit">复制时间段</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

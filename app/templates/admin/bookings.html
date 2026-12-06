@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}登记管理{% endblock %}
+{% block content %}
+<section class="panel"><h1>登记管理</h1><form method="get" class="filter-grid"><fieldset><legend>筛选条件</legend>
+  <label>姓名 <input name="name" value="{{ filters.name }}"></label><label>人员编号 <input name="identifier" value="{{ filters.identifier }}"></label><label>部门 <input name="department" value="{{ filters.department }}"></label><label>指定日期 <input name="date" placeholder="YYYY-MM-DD" value="{{ filters.date }}"></label><label>开始日期 <input name="date_from" placeholder="YYYY-MM-DD" value="{{ filters.date_from }}"></label><label>结束日期 <input name="date_to" placeholder="YYYY-MM-DD" value="{{ filters.date_to }}"></label><label>状态 <select name="status"><option value="">全部</option><option value="CONFIRMED" {% if filters.status=='CONFIRMED' %}selected{% endif %}>CONFIRMED</option><option value="VOIDED" {% if filters.status=='VOIDED' %}selected{% endif %}>VOIDED</option></select></label><label>开始时间 <input name="slot" placeholder="HH:MM" value="{{ filters.slot }}"></label><label>操作员 <input name="operator" value="{{ filters.operator }}"></label><button class="button small" type="submit">筛选</button></fieldset></form>
+<p>共 {{ total }} 条记录；第 {{ page }} 页。</p><div class="table-wrap"><table><thead><tr><th>姓名</th><th>人员编号</th><th>部门</th><th>日期</th><th>时间</th><th>状态</th><th>操作员</th><th>详情</th></tr></thead><tbody>
+{% for row in bookings %}<tr><td>{{ row['patient_name'] }}</td><td>{{ row['patient_identifier'] }}</td><td>{{ row['department'] }}</td><td>{{ row['date'] }}</td><td>{{ row['start_time'] }}–{{ row['end_time'] }}</td><td>{{ row['status'] }}</td><td>{{ row['submitted_operator'] }}</td><td><a href="{{ url_for('admin.booking_detail', booking_id=row['id']) }}">查看</a></td></tr>{% else %}<tr><td colspan="8">没有符合条件的记录。</td></tr>{% endfor %}</tbody></table></div>
+<p>{% if page>1 %}<a class="button secondary small" href="{{ url_for('admin.bookings', page=page-1, **filters) }}">上一页</a>{% endif %} {% if has_next %}<a class="button secondary small" href="{{ url_for('admin.bookings', page=page+1, **filters) }}">下一页</a>{% endif %}</p></section>
+{% endblock %}
+

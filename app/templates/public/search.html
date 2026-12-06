@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}登记查询{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>登记查询</h1>
+  {% if not authorized %}
+    <p>管理员已启用查询口令，请先验证。</p>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="unlock">
+      <div class="form-row"><label for="access_code">查询口令</label><input id="access_code" name="access_code" type="password" required></div>
+      <button class="button" type="submit">验证</button>
+    </form>
+  {% else %}
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="search">
+      <fieldset><legend>查询条件（至少填写一项）</legend>
+        <div class="form-row"><label for="name">姓名（模糊）</label><input id="name" name="name" value="{{ filters.name }}"></div>
+        <div class="form-row"><label for="identifier">人员编号（精确）</label><input id="identifier" name="identifier" value="{{ filters.identifier }}"></div>
+        <div class="form-row"><label for="date">指定日期</label><input id="date" name="date" placeholder="YYYY-MM-DD" value="{{ filters.date }}"></div>
+        <div class="form-row"><label for="date_from">开始日期</label><input id="date_from" name="date_from" placeholder="YYYY-MM-DD" value="{{ filters.date_from }}"></div>
+        <div class="form-row"><label for="date_to">结束日期</label><input id="date_to" name="date_to" placeholder="YYYY-MM-DD" value="{{ filters.date_to }}"></div>
+      </fieldset><button class="button" type="submit">查询</button>
+    </form>
+    {% if results is not none %}
+      <h2>查询结果</h2><div class="table-wrap"><table><thead><tr><th>姓名</th><th>人员编号</th><th>部门</th><th>日期</th><th>时间</th><th>状态</th></tr></thead><tbody>
+      {% for row in results %}<tr><td>{{ row['patient_name'] }}</td><td>{{ row['patient_identifier'] }}</td><td>{{ row['department'] or '—' }}</td><td>{{ row['date'] }}</td><td>{{ row['start_time'] }}–{{ row['end_time'] }}</td><td>{{ '已确认' if row['status']=='CONFIRMED' else '已作废' }}</td></tr>
+      {% else %}<tr><td colspan="6">没有符合条件的记录。</td></tr>{% endfor %}</tbody></table></div>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

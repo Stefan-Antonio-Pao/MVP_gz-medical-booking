@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}登记成功{% endblock %}
+{% block content %}
+<section class="panel success-sheet">
+  <h1>登记成功</h1>
+  <p class="confirmation-number">确认号：{{ booking['confirmation_number'] }}</p>
+  <dl class="detail-list">
+    <dt>姓名</dt><dd>{{ booking['patient_name'] }}</dd>
+    <dt>人员编号</dt><dd>{{ booking['patient_identifier'] }}</dd>
+    <dt>部门</dt><dd>{{ booking['department'] or '—' }}</dd>
+    <dt>体检日期</dt><dd>{{ booking['date'] }}</dd>
+    <dt>时间</dt><dd>{{ booking['start_time'] }}–{{ booking['end_time'] }}</dd>
+    <dt>登记时间</dt><dd>{{ booking['confirmed_at'] }}</dd>
+  </dl>
+  <p class="warning"><strong>请留存确认号。</strong>本次登记确认后不能修改或撤销。</p>
+  <p class="no-print"><button class="button" type="button" onclick="window.print()">打印确认页</button> <a class="button secondary" href="{{ url_for('public.index') }}">返回首页</a></p>
+</section>
+{% endblock %}
+

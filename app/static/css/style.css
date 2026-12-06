@@ -1,0 +1,53 @@
+html { font-family: Arial, "Microsoft YaHei", SimSun, sans-serif; color: #1f2933; background: #eef2f5; font-size: 16px; }
+body { margin: 0; line-height: 1.55; }
+a { color: #0b568f; }
+.container { width: 94%; max-width: 1120px; margin: 0 auto; }
+.site-header { background: #123b5d; color: #fff; border-bottom: 4px solid #d59b27; }
+.header-inner { padding: 15px 0; }
+.brand { color: #fff; font-size: 22px; font-weight: bold; text-decoration: none; display: inline-block; margin-right: 28px; }
+nav { display: inline-block; }
+nav a, .link-button { color: #fff; margin-right: 14px; }
+.link-button { border: 0; background: transparent; text-decoration: underline; cursor: pointer; padding: 0; font: inherit; }
+.panel { background: #fff; border: 1px solid #cbd5df; border-radius: 4px; padding: 22px; margin: 22px 0; box-shadow: 0 1px 2px rgba(0,0,0,.07); }
+.narrow-panel { max-width: 720px; }
+h1, h2, h3 { color: #153d5b; line-height: 1.25; }
+.warning { background: #fff4d6; border-left: 5px solid #c77b00; padding: 12px; }
+.notice { background: #edf6ff; border-left: 5px solid #2879b9; padding: 12px; }
+.alert { padding: 12px; margin: 16px 0; border: 1px solid; }
+.alert-success { background: #e8f6ec; border-color: #4d9a61; }
+.alert-error { background: #fdecec; border-color: #b94747; }
+.alert-warning { background: #fff4d6; border-color: #c77b00; }
+.button { display: inline-block; border: 1px solid #0b568f; background: #0b568f; color: #fff; padding: 9px 15px; border-radius: 3px; text-decoration: none; cursor: pointer; font-size: 15px; }
+.button:hover, .button:focus { background: #073e68; }
+.button.secondary { background: #fff; color: #20445e; border-color: #8094a3; }
+.button.danger { background: #a52d2d; border-color: #842323; }
+.button.small { padding: 5px 9px; font-size: 14px; }
+.inline-form { display: inline; }
+.form-row { margin-bottom: 15px; }
+.form-row > label { display: block; font-weight: bold; margin-bottom: 4px; }
+input, textarea, select { box-sizing: border-box; max-width: 100%; padding: 8px; border: 1px solid #8b9baa; border-radius: 2px; font: inherit; }
+.form-row input, .form-row textarea, .form-row select { width: 100%; }
+fieldset { border: 1px solid #aebbc5; padding: 15px; margin: 10px 0 16px; }
+legend { font-weight: bold; }
+.short-input { width: 82px; margin: 2px; }
+.form-actions, .admin-actions { margin-top: 20px; }
+.table-wrap { overflow-x: auto; width: 100%; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #b9c4cc; padding: 9px; text-align: left; vertical-align: top; }
+th { background: #e4ebf0; color: #173b55; }
+tr:nth-child(even) td { background: #f8fafb; }
+.card-list { margin: 0 -8px; }
+.date-card { display: inline-block; vertical-align: top; width: 29%; min-width: 220px; margin: 8px; padding: 16px; border: 1px solid #bcc9d2; background: #f9fbfc; }
+.empty-state { padding: 30px; text-align: center; background: #f3f6f8; color: #536572; }
+.title-actions h1 { display: inline-block; margin-right: 25px; }
+.detail-list dt { float: left; clear: left; width: 130px; font-weight: bold; padding: 7px 0; }
+.detail-list dd { margin-left: 145px; padding: 7px 0; min-height: 24px; }
+.confirmation-number { font-size: 24px; font-weight: bold; color: #145b2d; }
+.danger-zone { border-color: #b94747; }
+.muted { color: #687986; font-weight: normal; }
+pre { white-space: pre-wrap; word-break: break-word; margin: 0; font-family: Consolas, monospace; font-size: 13px; }
+.filter-form label, .filter-grid label { display: inline-block; margin: 4px 8px 4px 0; }
+.site-footer { color: #5d6d78; padding: 15px 0 30px; font-size: 14px; }
+@media (max-width: 1100px) { .brand, nav { display: block; } nav { margin-top: 8px; } nav a { display: inline-block; margin-bottom: 5px; } }
+@media (max-width: 800px) { .date-card { width: auto; display: block; } .panel { padding: 15px; } }
+@media print { .site-header, .site-footer, .no-print, nav, .alert { display: none !important; } html, body { background: #fff; } .container { width: 100%; } .panel { border: 0; box-shadow: none; margin: 0; padding: 0; } .success-sheet { font-size: 14pt; } }

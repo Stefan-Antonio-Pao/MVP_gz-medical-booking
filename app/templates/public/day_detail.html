@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ day['date'] }} 时间段{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>{{ day['date'] }} 体检时间段</h1>
+  {% if day['notice'] %}<p class="notice">{{ day['notice'] }}</p>{% endif %}
+  <p>每日容量：{{ day['capacity'] }}；已登记：{{ day['booked_count'] or 0 }}；剩余：{{ day['remaining'] or 0 }}</p>
+  {% if not available_now %}<div class="alert alert-warning">该日期当前不在登记开放时间内。</div>{% endif %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>开始</th><th>结束</th><th>备注</th><th>状态</th><th>操作</th></tr></thead>
+      <tbody>
+      {% for slot in slots %}
+        <tr>
+          <td>{{ slot['start_time'] }}</td><td>{{ slot['end_time'] }}</td><td>{{ slot['note'] or '—' }}</td>
+          <td>{{ {'AVAILABLE':'可登记','BOOKED':'已登记','DISABLED':'已停用','CANCELLED':'已取消'}[slot['status']] }}</td>
+          <td>{% if available_now and slot['status'] == 'AVAILABLE' %}<a class="button" href="{{ url_for('public.booking_confirm', slot_id=slot['id']) }}">选择</a>{% else %}不可选择{% endif %}</td>
+        </tr>
+      {% else %}<tr><td colspan="5">该日期暂无时间段。</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+

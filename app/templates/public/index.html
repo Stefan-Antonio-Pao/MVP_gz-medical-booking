@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero panel">
+  <h1>体检时间登记</h1>
+  <p>请选择开放日期和时间段，核对人员信息后提交。</p>
+  <p class="warning"><strong>重要：</strong>登记确认后，普通用户不能修改、撤销或更换日期和时间段。</p>
+</section>
+<section class="panel">
+  <h2>当前可登记日期</h2>
+  {% if days %}
+    <div class="card-list">
+    {% for day in days %}
+      <article class="date-card">
+        <h3><a href="{{ url_for('public.day_detail', date_text=day['date']) }}">{{ day['date'] }}</a></h3>
+        <p>剩余时间段：<strong>{{ day['remaining'] }}</strong> / 容量 {{ day['capacity'] }}</p>
+        {% if day['notice'] %}<p>{{ day['notice'] }}</p>{% endif %}
+        <a class="button" href="{{ url_for('public.day_detail', date_text=day['date']) }}">选择时间</a>
+      </article>
+    {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">目前没有可登记的体检日期，请稍后再查看或联系管理员。</div>
+  {% endif %}
+</section>
+{% endblock %}
+
